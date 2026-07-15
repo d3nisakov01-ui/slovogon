@@ -78,6 +78,113 @@
   }
   .tagline{color:var(--text-dim);font-size:13px;margin-bottom:18px;font-weight:600;}
 
+  .rules-toggle-input{display:none;}
+
+.rules-btn{
+  position:absolute;
+  top:-10px; right:4px;
+  width:100px; height:50px;
+  border-radius:10%;
+  background:rgba(255,255,255,0.07);
+  border:1.5px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px;
+  cursor:pointer;
+  z-index:20;
+  transition:.15s;
+}
+.rules-btn:hover{border-color:var(--accent-lime);}
+
+.rules-overlay{
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(10,6,20,0.72);
+  backdrop-filter:blur(4px);
+  align-items:center; justify-content:center;
+  padding:20px;
+  z-index:100;
+}
+.rules-toggle-input:checked ~ .rules-overlay{display:flex;}
+
+.rules-modal{
+  width:100%; max-width:440px; max-height:86vh;
+  background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.55);
+  display:flex; flex-direction:column;
+  overflow:hidden;
+}
+
+.rules-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 20px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  flex:0 0 auto;
+}
+.rules-head h2{
+  font-family:'Unbounded',sans-serif;
+  font-size:17px;
+  font-weight:800;
+  color:var(--text-light);
+}
+.rules-close{
+  width:34px; height:34px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.07);
+  border:1.5px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:var(--text-light);
+  flex:0 0 auto;
+}
+.rules-close:hover{border-color:var(--accent-pink);}
+
+.rules-body{
+  padding:18px 20px 24px;
+  overflow-y:auto;
+  color:var(--text-light);
+  font-family:'Manrope',sans-serif;
+}
+.rules-lead{
+  font-weight:700; font-size:14px;
+  color:var(--text-light);
+  margin:0 0 16px;
+  line-height:1.5;
+}
+.rules-body h3{
+  font-family:'Unbounded',sans-serif;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--accent-lime);
+  margin:18px 0 8px;
+}
+.rules-body h3:first-of-type{margin-top:0;}
+.rules-body p{
+  font-size:13px; line-height:1.55;
+  color:var(--text-dim);
+  margin:0 0 8px;
+}
+.rules-body ul{
+  margin:0 0 8px; padding-left:18px;
+}
+.rules-body li{
+  font-size:13px; line-height:1.55;
+  color:var(--text-dim);
+  margin-bottom:6px;
+}
+.rules-body b{color:var(--text-light);}
+.rules-note{
+  font-size:12px;
+  background:rgba(255,197,61,0.08);
+  border:1px solid rgba(255,197,61,0.25);
+  border-radius:10px;
+  padding:8px 10px;
+  color:var(--accent-gold) !important;
+}
+
+.rules-body::-webkit-scrollbar{width:6px;}
+.rules-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:10px;}
+
   .setup-scroll{flex:1;overflow-y:auto;padding-right:2px;margin-right:-2px;}
   .field{margin-bottom:20px;}
   .field label{display:flex;align-items:center;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;margin-bottom:8px;}
@@ -237,6 +344,62 @@
   <section class="screen active" id="screen-setup">
     <div class="brand"><span class="logo">СЛОВОГОН</span></div>
     <div class="tagline">объясняй слова — не называя их. кто быстрее наберёт очки?</div>
+
+    <!-- ПРАВИЛА ИГРЫ -->
+<input type="checkbox" id="rules-toggle" class="rules-toggle-input">
+<label for="rules-toggle" class="rules-btn" title="Правила игры">Правила 📖</label>
+
+<div class="rules-overlay">
+  <div class="rules-modal">
+    <div class="rules-head">
+      <h2>Правила игры «СЛОВОГОН»</h2>
+      <label for="rules-toggle" class="rules-close">✕</label>
+    </div>
+
+    <div class="rules-body">
+      <p class="rules-lead">Командная игра-объяснялка: один игрок объясняет слово своей команде, не называя однокоренные слова, — команда должна угадать как можно больше слов до конца таймера.</p>
+
+      <h3>🎯 Цель</h3>
+      <p>Первая команда, набравшая выбранное количество очков (по умолчанию 30), побеждает.</p>
+
+      <h3>🔁 Как проходит ход</h3>
+      <ul>
+        <li>Команды ходят по очереди. Один игрок из команды берёт устройство и объясняет слова остальным.</li>
+        <li>После нажатия «Начать раунд» идёт отсчёт 3-2-1, затем появляется первое слово.</li>
+        <li>Объясняющий описывает слово любыми словами, жестами, синонимами — своими словами. За каждое угаданное слово команда получает 1 очко.</li>
+        <li>Если слово трудное — его можно пропустить и перейти к следующему.</li>
+        <li>Раунд длится до конца таймера (время выбирается в настройках).</li>
+      </ul>
+
+      <h3>🚫 Что запрещено объясняющему</h3>
+      <ul>
+        <li>Называть однокоренные слова и части самого слова.</li>
+        <li>Переводить слово на другой язык.</li>
+        <li>Говорить «рифмуется с...».</li>
+        <li>Показывать слово на экране другим игрокам команды.</li>
+      </ul>
+      <p class="rules-note">Если кто-то из соперников заметил нарушение — команды на месте договариваются, засчитывать слово или нет. Игра не проверяет это автоматически.</p>
+
+      <h3>⚙️ Настройки, которые можно менять</h3>
+      <ul>
+        <li><b>Категории и сложность</b> — какие слова попадутся в игре.</li>
+        <li><b>Время раунда</b> — 30–90 секунд.</li>
+        <li><b>Счёт до победы</b> — сколько очков нужно набрать команде.</li>
+        <li><b>Штраф за пропуск</b> — можно включить, чтобы за каждое пропущенное слово с команды снималось 1–3 очка.</li>
+        <li><b>Лимит пропусков</b> — ограничить число пропусков за раунд или вовсе их запретить.</li>
+      </ul>
+
+      <h3>⏸ Пауза</h3>
+      <p>В любой момент раунда можно поставить игру на паузу — слово скроется, таймер остановится. Полезно, если нужно на секунду отвлечься или разрешить спорную ситуацию.</p>
+
+      <h3>🛡 Честная игра</h3>
+      <p>После каждого раунда и в общей «Истории игры» видно все угаданные и пропущенные слова — команды могут в любой момент проверить, что подсчёт очков честный.</p>
+
+      <h3>🏆 Победа</h3>
+      <p>Как только чей-то счёт достигает целевого значения, игра заканчивается и показывает итоговую турнирную таблицу.</p>
+    </div>
+  </div>
+</div>
 
     <div class="setup-scroll">
       <div class="field">
@@ -4836,76 +4999,76 @@ computer: {
   });
 
  
-  const customCategorySelect = $("customCategorySelect");
-  function renderCustomCategorySelect(){
-    customCategorySelect.innerHTML = "";
-    Object.keys(BANK).forEach(key=>{
-      const opt = document.createElement("option");
-      opt.value = key; opt.textContent = BANK[key].label || key;
-      customCategorySelect.appendChild(opt);
-    });
-    const optNew = document.createElement("option");
-    optNew.value = "__new__"; optNew.textContent = "🆕 Новая категория";
-    customCategorySelect.appendChild(optNew);
-  }
-  renderCustomCategorySelect();
-  customCategorySelect.addEventListener("change", ()=>{
-    $("newCategoryNameField").style.display = customCategorySelect.value==="__new__" ? "block":"none";
-  });
+  // const customCategorySelect = $("customCategorySelect");
+  // function renderCustomCategorySelect(){
+  //   customCategorySelect.innerHTML = "";
+  //   Object.keys(BANK).forEach(key=>{
+  //     const opt = document.createElement("option");
+  //     opt.value = key; opt.textContent = BANK[key].label || key;
+  //     customCategorySelect.appendChild(opt);
+  //   });
+  //   const optNew = document.createElement("option");
+  //   optNew.value = "__new__"; optNew.textContent = "🆕 Новая категория";
+  //   customCategorySelect.appendChild(optNew);
+  // }
+  // renderCustomCategorySelect();
+  // customCategorySelect.addEventListener("change", ()=>{
+  //   $("newCategoryNameField").style.display = customCategorySelect.value==="__new__" ? "block":"none";
+  // });
 
-  function slugify(str){
-    return "custom_" + str.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"_").replace(/^_+|_+$/g,"").slice(0,24) + "_" + Math.random().toString(36).slice(2,6);
-  }
+  // function slugify(str){
+  //   return "custom_" + str.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"_").replace(/^_+|_+$/g,"").slice(0,24) + "_" + Math.random().toString(36).slice(2,6);
+  // }
 
-  function renderCustomList(){
-    const wrap = $("customList");
-    wrap.innerHTML = "";
-    if(customEntries.length===0) return;
-    customEntries.forEach((entry,idx)=>{
-      const label = (BANK[entry.category] && BANK[entry.category].label) || entry.category;
-      const row = document.createElement("div");
-      row.className = "custom-item";
-      row.innerHTML = `<span>${label} · ${DIFF_LABEL[entry.difficulty]} · ${entry.words.length} слов</span>
-        <button class="rm" data-idx="${idx}">✕ убрать</button>`;
-      wrap.appendChild(row);
-    });
-    wrap.querySelectorAll(".rm").forEach(btn=>{
-      btn.addEventListener("click", e=>{
-        customEntries.splice(+e.target.dataset.idx,1);
-        saveCustomEntries(customEntries);
-        rebuildBank();
-        renderCategoryChips();
-        renderCustomCategorySelect();
-        renderCustomList();
-      });
-    });
-  }
-  renderCustomList();
+  // function renderCustomList(){
+  //   const wrap = $("customList");
+  //   wrap.innerHTML = "";
+  //   if(customEntries.length===0) return;
+  //   customEntries.forEach((entry,idx)=>{
+  //     const label = (BANK[entry.category] && BANK[entry.category].label) || entry.category;
+  //     const row = document.createElement("div");
+  //     row.className = "custom-item";
+  //     row.innerHTML = `<span>${label} · ${DIFF_LABEL[entry.difficulty]} · ${entry.words.length} слов</span>
+  //       <button class="rm" data-idx="${idx}">✕ убрать</button>`;
+  //     wrap.appendChild(row);
+  //   });
+  //   wrap.querySelectorAll(".rm").forEach(btn=>{
+  //     btn.addEventListener("click", e=>{
+  //       customEntries.splice(+e.target.dataset.idx,1);
+  //       saveCustomEntries(customEntries);
+  //       rebuildBank();
+  //       renderCategoryChips();
+  //       renderCustomCategorySelect();
+  //       renderCustomList();
+  //     });
+  //   });
+  // }
+  // renderCustomList();
 
-  $("addCustomWordsBtn").addEventListener("click", ()=>{
-    const rawWords = $("customWordsInput").value.split(",").map(w=>w.trim()).filter(Boolean);
-    if(rawWords.length===0) return;
-    let category = customCategorySelect.value;
-    let newLabel = null;
-    if(category === "__new__"){
-      const name = $("newCategoryName").value.trim();
-      if(!name){ $("newCategoryName").focus(); return; }
-      category = slugify(name);
-      newLabel = name;
-    }
-    const difficulty = $("customDifficultySelect").value;
-    customEntries.push({ category, label: newLabel, difficulty, words: rawWords });
-    saveCustomEntries(customEntries);
-    rebuildBank();
-    state.categories.add(category);
-    renderCategoryChips();
-    renderCustomCategorySelect();
-    renderCustomList();
-    $("customWordsInput").value = "";
-    $("newCategoryName").value = "";
-    $("newCategoryNameField").style.display = "none";
-    customCategorySelect.value = category;
-  });
+  // $("addCustomWordsBtn").addEventListener("click", ()=>{
+  //   const rawWords = $("customWordsInput").value.split(",").map(w=>w.trim()).filter(Boolean);
+  //   if(rawWords.length===0) return;
+  //   let category = customCategorySelect.value;
+  //   let newLabel = null;
+  //   if(category === "__new__"){
+  //     const name = $("newCategoryName").value.trim();
+  //     if(!name){ $("newCategoryName").focus(); return; }
+  //     category = slugify(name);
+  //     newLabel = name;
+  //   }
+  //   const difficulty = $("customDifficultySelect").value;
+  //   customEntries.push({ category, label: newLabel, difficulty, words: rawWords });
+  //   saveCustomEntries(customEntries);
+  //   rebuildBank();
+  //   state.categories.add(category);
+  //   renderCategoryChips();
+  //   renderCustomCategorySelect();
+  //   renderCustomList();
+  //   $("customWordsInput").value = "";
+  //   $("newCategoryName").value = "";
+  //   $("newCategoryNameField").style.display = "none";
+  //   customCategorySelect.value = category;
+  // });
 
 
   function buildPool(){
