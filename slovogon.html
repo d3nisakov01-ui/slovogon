@@ -139,7 +139,7 @@
   .icon-btn:hover{border-color:var(--accent-lime);}
   .link-btn{background:none;border:none;color:var(--text-dim);font-weight:700;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:4px;}
 
-  /* ---- Turn / ready screen ---- */
+ 
   .turn-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;}
   .turn-label{color:var(--text-dim);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em;}
   .turn-team{font-family:'Unbounded';font-weight:900;font-size:36px;line-height:1.05;background:linear-gradient(100deg, var(--accent-gold), var(--accent-pink));-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word;}
@@ -149,11 +149,11 @@
   .score-pill b{color:var(--text-light);}
   .round-settings-note{color:var(--text-dim);font-size:11.5px;font-weight:600;max-width:280px;}
 
-  /* ---- Countdown ---- */
+ 
   .countdown-num{font-family:'Unbounded';font-weight:900;font-size:120px;color:var(--accent-lime);animation:pop .8s ease both;}
   @keyframes pop{0%{transform:scale(.4);opacity:0;}60%{transform:scale(1.1);opacity:1;}100%{transform:scale(1);}}
 
-  /* ---- Round screen ---- */
+  
   .round-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;}
   .timer-ring{position:relative;width:60px;height:60px;flex:0 0 auto;}
   .timer-ring svg{transform:rotate(-90deg);width:60px;height:60px;}
@@ -186,13 +186,13 @@
   .action-btn.correct-btn{background:linear-gradient(95deg, var(--accent-lime), #9CFF3D);color:#122415;}
   .hint{text-align:center;color:var(--text-dim);font-size:11px;margin-top:8px;}
 
-  /* ---- Pause overlay screen ---- */
+
   .pause-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;}
   .pause-icon{font-size:48px;}
   .pause-title{font-family:'Unbounded';font-weight:900;font-size:24px;}
   .pause-sub{color:var(--text-dim);font-size:13px;font-weight:600;max-width:260px;}
 
-  /* ---- Summary ---- */
+  
   .summary-score{font-family:'Unbounded';font-weight:900;font-size:52px;text-align:center;color:var(--accent-lime);margin:2px 0 0;}
   .summary-breakdown{text-align:center;color:var(--text-dim);font-size:12px;font-weight:700;margin-bottom:4px;}
   .summary-label{text-align:center;color:var(--text-dim);font-weight:700;font-size:13px;margin-bottom:14px;}
@@ -202,7 +202,7 @@
   .word-tag.correct-tag{border:1px solid rgba(198,255,61,0.3);}
   .word-tag.skipped{color:var(--text-dim);text-decoration:line-through;opacity:.7;}
 
-  /* ---- Winner ---- */
+ 
   .win-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;}
   .trophy{font-size:60px;filter:drop-shadow(0 10px 20px rgba(255,197,61,0.4));animation:bounce 1.2s ease infinite;}
   @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
@@ -214,7 +214,7 @@
   .final-row .fname{font-weight:700;font-size:14px;}
   .final-row .fscore{font-family:'Unbounded';font-weight:800;color:var(--accent-lime);}
 
-  /* ---- History screen ---- */
+
   .history-scroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:2px;}
   .history-round{background:rgba(255,255,255,0.05);border-radius:16px;padding:14px;}
   .history-round .hr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
@@ -234,7 +234,6 @@
 <body>
 <div class="app" id="app">
 
-  <!-- SETUP SCREEN -->
   <section class="screen active" id="screen-setup">
     <div class="brand"><span class="logo">СЛОВОГОН</span></div>
     <div class="tagline">объясняй слова — не называя их. кто быстрее наберёт очки?</div>
@@ -291,7 +290,7 @@
 
       <hr class="section-divider">
 
-      <details class="collapsible">
+      <!-- <details class="collapsible">
         <summary>➕ Свои слова и категории <span class="chev">▾</span></summary>
         <div class="collapsible-body">
           <div class="field">
@@ -319,7 +318,7 @@
           <button class="btn btn-secondary" id="addCustomWordsBtn" type="button">Добавить слова</button>
           <div class="custom-list" id="customList"></div>
         </div>
-      </details>
+      </details> -->
     </div>
 
     <div style="padding-top:14px;">
@@ -327,7 +326,6 @@
     </div>
   </section>
 
-  <!-- TURN / READY SCREEN -->
   <section class="screen" id="screen-turn">
     <div class="top-bar">
       <div></div>
@@ -343,7 +341,6 @@
     <button class="btn btn-primary" id="readyBtn">Готовы? Начать раунд</button>
   </section>
 
-  <!-- COUNTDOWN SCREEN -->
   <section class="screen" id="screen-countdown">
     <div class="turn-wrap">
       <div class="turn-label" id="countdownLabel">Приготовьтесь объяснять!</div>
@@ -351,7 +348,6 @@
     </div>
   </section>
 
-  <!-- ROUND SCREEN -->
   <section class="screen" id="screen-round">
     <div class="round-top">
       <div class="timer-ring" id="timerRing">
@@ -383,7 +379,6 @@
     <div class="hint">пробел — верно · ← / Esc — пропустить · пауза остановит игру</div>
   </section>
 
-  <!-- PAUSE SCREEN -->
   <section class="screen" id="screen-pause">
     <div class="pause-wrap">
       <div class="pause-icon">⏸</div>
@@ -397,7 +392,6 @@
     </div>
   </section>
 
-  <!-- SUMMARY SCREEN -->
   <section class="screen" id="screen-summary">
     <div class="turn-label" style="text-align:center;">Раунд окончен</div>
     <div class="summary-score" id="summaryScore">0</div>
@@ -409,7 +403,6 @@
     <button class="btn btn-primary" id="nextTeamBtn">Следующая команда →</button>
   </section>
 
-  <!-- WINNER SCREEN -->
   <section class="screen" id="screen-winner">
     <div class="win-wrap">
       <div class="trophy">🏆</div>
@@ -422,7 +415,6 @@
     <button class="btn btn-ghost" id="newSetupBtn">Новая настройка команд</button>
   </section>
 
-  <!-- HISTORY SCREEN -->
   <section class="screen" id="screen-history">
     <div class="top-bar">
       <h2 style="font-size:17px;">📜 История игры</h2>
@@ -436,39 +428,6 @@
 </div>
 
 <script>
-/* База слов встроена прямо сюда, чтобы файл работал сам по себе —
-   даже если его переслали одним файлом (например через мессенджер на телефон).
-   Рядом всё ещё лежит words.js с тем же содержимым в удобном для правки виде —
-   если захотите отредактировать слова, отредактируйте words.js и перенесите
-   его содержимое в блок ниже, между метками начала и конца базы слов. */
-/* WORD_BANK START */
-/* ============================================================
-   words.js — база слов для игры «СЛОВОГОН»
-   ------------------------------------------------------------
-   Держите этот файл в ОДНОЙ ПАПКЕ вместе с index.html —
-   слова из него встроены прямо в index.html, чтобы игра работала одним файлом.
-
-   КАК ДОБАВИТЬ СЛОВА В СУЩЕСТВУЮЩУЮ КАТЕГОРИЮ:
-   найдите нужную категорию и нужный уровень сложности
-   (easy / medium / hard) и допишите слово в кавычках через запятую.
-
-   КАК ДОБАВИТЬ НОВУЮ КАТЕГОРИЮ:
-   скопируйте один из блоков ниже (например "animals: { ... }"),
-   вставьте перед закрывающей фигурной скобкой WORD_BANK,
-   придумайте новый ключ на латинице без пробелов (например "space"),
-   и заполните label (название с эмодзи) и списки слов.
-
-   Уровни сложности:
-   easy   — лёгкие, всем известные слова
-   medium — слова средней сложности
-   hard   — редкие / составные / каверзные слова
-
-   Всё это можно редактировать и через саму игру
-   (экран настройки → «Свои слова»), но там слова сохраняются
-   только в браузере на этом устройстве. А слова из этого файла
-   доступны всем, кто открывает игру.
-   ============================================================ */
-
 window.WORD_BANK = {
 
   animals: {
@@ -4604,7 +4563,8 @@ computer: {
 
 
 };
-/* WORD_BANK END */
+
+
 </script>
 <script>
 (function(){
@@ -4624,7 +4584,7 @@ computer: {
     try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
   }
 
-  /* ---------------- BANK (base + custom merged) ---------------- */
+
   let BANK = {};
   function rebuildBank(){
     BANK = JSON.parse(JSON.stringify(window.WORD_BANK));
@@ -4642,7 +4602,7 @@ computer: {
   const TEAM_COLORS = ["#C6FF3D","#FF3D8A","#4DD8FF","#FFC53D","#B18CFF","#FF7A59"];
   const DIFF_LABEL = { easy:"лёгкое", medium:"среднее", hard:"сложное" };
 
-  /* ---------------- STATE ---------------- */
+
   let state = {
     teams: [{name:"Команда 1"}, {name:"Команда 2"}],
     categories: new Set(Object.keys(BANK)),
@@ -4666,14 +4626,14 @@ computer: {
     gameLog: []
   };
 
-  /* ---------------- SOUND ---------------- */
+ 
   let audioCtx = null;
   function ensureAudio(){
     if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
-  // one note, scheduled `at` seconds from now, with its own gentle attack/decay envelope
+
   function playTone(freq, dur, type, at, vol){
     if(!state.soundOn) return;
     try{
@@ -4691,7 +4651,7 @@ computer: {
       osc.start(t0); osc.stop(t0+dur+0.03);
     }catch(e){}
   }
-  // a short pitch sweep, used for whoosh / sweep effects
+ 
   function playSweep(freqFrom, freqTo, dur, type, at, vol){
     if(!state.soundOn) return;
     try{
@@ -4710,25 +4670,25 @@ computer: {
       osc.start(t0); osc.stop(t0+dur+0.03);
     }catch(e){}
   }
-  // a sequence of notes: [[freq,dur,type,vol], ...] spaced `gap` seconds apart
+
   function playSequence(notes, gap){
     notes.forEach((n,i)=> playTone(n[0], n[1], n[2], i*(gap!==undefined?gap:0.12), n[3]));
   }
 
-  // --- gameplay sounds ---
-  const sndCorrect     = ()=> playSequence([[880,0.09,"sine",0.16],[1318,0.16,"sine",0.16]], 0.08);           // happy two-note ding
-  const sndSkip        = ()=> playSequence([[220,0.1,"sawtooth",0.11],[164,0.18,"sawtooth",0.11]], 0.07);     // descending "womp"
-  const sndSkipDenied  = ()=> playTone(140,0.12,"square",0,0.1);                                               // dull thud when skip limit reached
-  const sndTick        = ()=> playTone(700,0.045,"square",0,0.06);                                             // soft clock tick (≤10s)
-  const sndTickUrgent  = ()=> playTone(950,0.06,"square",0,0.11);                                              // sharper tick (≤3s)
-  const sndCountdownBeep = ()=> playTone(440,0.14,"triangle",0,0.13);                                          // 3, 2, 1
-  const sndCountdownGo = ()=> playSequence([[880,0.12,"triangle",0.16],[1318,0.28,"triangle",0.17]], 0.1);     // "Go!"
-  const sndPause       = ()=> playSequence([[392,0.1,"sine",0.12],[277,0.18,"sine",0.12]], 0.09);              // soft descend
-  const sndResume      = ()=> playSequence([[277,0.09,"sine",0.12],[392,0.16,"sine",0.13]], 0.08);             // soft ascend
-  const sndEnd         = ()=> playSequence([[349,0.3,"triangle",0.15],[262,0.4,"triangle",0.16]], 0.15);       // round-over horn
-  const sndWinner       = ()=> playSequence([[523,0.22,"sine",0.14],[659,0.22,"sine",0.15],[784,0.22,"sine",0.16],[1046,0.55,"sine",0.19]], 0.16); // victory fanfare
 
-  /* ---------------- DOM ---------------- */
+  const sndCorrect     = ()=> playSequence([[880,0.09,"sine",0.16],[1318,0.16,"sine",0.16]], 0.08);           
+  const sndSkip        = ()=> playSequence([[220,0.1,"sawtooth",0.11],[164,0.18,"sawtooth",0.11]], 0.07);     
+  const sndSkipDenied  = ()=> playTone(140,0.12,"square",0,0.1);                                              
+  const sndTick        = ()=> playTone(700,0.045,"square",0,0.06);                                             
+  const sndTickUrgent  = ()=> playTone(950,0.06,"square",0,0.11);                                             
+  const sndCountdownBeep = ()=> playTone(440,0.14,"triangle",0,0.13);                                          
+  const sndCountdownGo = ()=> playSequence([[880,0.12,"triangle",0.16],[1318,0.28,"triangle",0.17]], 0.1);    
+  const sndPause       = ()=> playSequence([[392,0.1,"sine",0.12],[277,0.18,"sine",0.12]], 0.09);            
+  const sndResume      = ()=> playSequence([[277,0.09,"sine",0.12],[392,0.16,"sine",0.13]], 0.08);            
+  const sndEnd         = ()=> playSequence([[349,0.3,"triangle",0.15],[262,0.4,"triangle",0.16]], 0.15);     
+  const sndWinner       = ()=> playSequence([[523,0.22,"sine",0.14],[659,0.22,"sine",0.15],[784,0.22,"sine",0.16],[1046,0.55,"sine",0.19]], 0.16);
+
+
   const $ = id => document.getElementById(id);
   const screens = {
     setup: $("screen-setup"), turn: $("screen-turn"), countdown: $("screen-countdown"),
@@ -4741,7 +4701,7 @@ computer: {
     screens[name].classList.add("active");
   }
 
-  /* ---------------- SETUP: TEAMS ---------------- */
+
   const teamsList = $("teamsList");
   function renderTeams(){
     teamsList.innerHTML = "";
@@ -4772,7 +4732,7 @@ computer: {
   });
   renderTeams();
 
-  /* ---------------- SETUP: CATEGORY / DIFFICULTY CHIPS ---------------- */
+
   const catWrap = $("categoryChips");
   function renderCategoryChips(){
     catWrap.innerHTML = "";
@@ -4875,7 +4835,7 @@ computer: {
     soundWrap.appendChild(chip);
   });
 
-  /* ---------------- SETUP: CUSTOM WORDS ---------------- */
+ 
   const customCategorySelect = $("customCategorySelect");
   function renderCustomCategorySelect(){
     customCategorySelect.innerHTML = "";
@@ -4947,7 +4907,7 @@ computer: {
     customCategorySelect.value = category;
   });
 
-  /* ---------------- GAME FLOW ---------------- */
+
   function buildPool(){
     let words = [];
     state.categories.forEach(catKey=>{
@@ -5101,7 +5061,7 @@ computer: {
     if(e.code==="KeyP"){ e.preventDefault(); pauseRound(); }
   });
 
-  /* ---------------- PAUSE ---------------- */
+
   function pauseRound(){
     if(!state.roundActive || state.paused) return;
     state.paused = true;
@@ -5129,7 +5089,7 @@ computer: {
   $("stopGameFromPauseBtn").addEventListener("click", confirmStopGame);
   $("stopGameFromTurnBtn").addEventListener("click", confirmStopGame);
 
-  /* ---------------- END ROUND ---------------- */
+
   function endRound(){
     state.roundActive = false;
     state.paused = false;
@@ -5205,7 +5165,7 @@ computer: {
   });
   $("newSetupBtn").addEventListener("click", ()=>{ showScreen("setup"); });
 
-  /* ---------------- HISTORY (ANTI-CHEAT LOG) ---------------- */
+
   function renderHistory(){
     const wrap = $("historyScroll");
     wrap.innerHTML = "";
